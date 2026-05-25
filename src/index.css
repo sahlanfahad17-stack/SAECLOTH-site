@@ -1,0 +1,341 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Redefine Border Radius to be sharp & high density compact */
+  --radius-sm: 2px;
+  --radius-md: 3px;
+  --radius-lg: 4px;
+  --radius-xl: 6px;
+  --radius-2xl: 8px;
+
+  /* Premium Minimalist Light Slate Palette overrides */
+  --color-neutral-50: #F8FAFC;
+  --color-neutral-100: #F1F5F9;
+  --color-neutral-150: #E2E8F0;
+  --color-neutral-200: #E2E8F0;
+  --color-neutral-250: #CBD5E1;
+  --color-neutral-300: #94A3B8;
+  --color-neutral-400: #64748B;
+  --color-neutral-500: #475569;
+  --color-neutral-600: #334155;
+  --color-neutral-700: #1E293B;
+  --color-neutral-800: #0F172A;
+  --color-neutral-900: #F8FAFC;
+  --color-neutral-950: #0F172A;
+
+  /* Map bg-white and text-black to modern clean values */
+  --color-white: #FFFFFF;
+  --color-black: #0F172A;
+
+  /* Rich Vibrant Gold & Indigo Highlights */
+  --color-amber-50: rgba(115, 124, 255, 0.08);
+  --color-amber-100: rgba(115, 124, 255, 0.15);
+  --color-amber-200: #E2E8F0;
+  --color-amber-300: #818CF8;
+  --color-amber-400: #6366F1;
+  --color-amber-500: #6366F1;
+  --color-amber-600: #4F46E5;
+  --color-amber-700: #4F46E5;
+  --color-amber-800: #4F46E5;
+  --color-amber-850: #3730A3;
+  --color-amber-900: #4F46E5;
+  --color-amber-950: #0F172A;
+  
+  --color-emerald-50: rgba(16, 185, 129, 0.08);
+  --color-emerald-400: #34D399;
+  --color-emerald-500: #10B981;
+  --color-emerald-600: #059669;
+  --color-emerald-800: #047857;
+}
+
+/* Base style settings */
+body {
+  background-color: #FAFAFC;
+  color: #334155;
+  font-family: var(--font-sans);
+  transition: background-color 0.3s cubic-bezier(0.16, 1, 0.3, 1), color 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease;
+}
+
+html.dark body {
+  background-color: #0D1117;
+  color: #C9D1D9;
+}
+
+/* Custom telemetry, command center elements scrollbars */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: #F1F5F9;
+}
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #4F46E5;
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(100%) scale(0.98); opacity: 0; }
+  to { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-slideUp {
+  animation: slideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-spin-slow {
+  animation: spin 16s linear infinite;
+}
+
+/* ==========================================
+   SMART BRAND PRESETS TO RESOLVE HARDCODED HEX VALUES
+   This instantly transforms dark arbitrary values to crisp premium light styles when NOT in Dark Mode.
+   ========================================== */
+
+/* Hardcoded Backgrounds (Navbar, custom modules, lookbook cells, AI floating frame) in light mode */
+html:not(.dark) [class*="bg-[#0D1117]"], 
+html:not(.dark) [class*="bg-[#161B22]"],
+html:not(.dark) [class*="bg-[#0B0E14]"],
+html:not(.dark) [class*="bg-neutral-900"],
+html:not(.dark) [class*="bg-slate-900"],
+html:not(.dark) [class*="bg-[#1C212B]"],
+html:not(.dark) [class*="bg-neutral-950"] {
+  background-color: #FFFFFF !important;
+  color: #1E293B !important;
+}
+
+/* Make sure modal overlays or specifically dark layouts don't get completely washed if needed, 
+   but since user requested a light theme, we keep dialog backings beautiful white/clean borders! */
+html:not(.dark) .sticky[class*="bg-[#0D1117]"],
+html:not(.dark) nav[class*="bg-[#0D1117]"],
+html:not(.dark) header[class*="bg-[#0D1117]"] {
+  background-color: #FFFFFF !important;
+  border-bottom: 1px solid #E2E8F0 !important;
+}
+
+/* Announcement Bar style (always beautiful brand violet/indigo background) */
+.bg-neutral-950.text-neutral-100 {
+  background-color: #0F172A !important;
+  color: #F8FAFC !important;
+}
+
+/* Specific Hardcoded Muted Grays & Dark Borders -> Beautiful crispy lines */
+html:not(.dark) [class*="border-[#30363D]"],
+html:not(.dark) [class*="border-neutral-950"],
+html:not(.dark) [class*="border-neutral-900"] {
+  border-color: #E2E8F0 !important;
+}
+
+/* Specific text color adjustments to fix text legibility in light mode */
+html:not(.dark) [class*="text-[#8B949E]"],
+html:not(.dark) [class*="text-neutral-400"],
+html:not(.dark) [class*="text-[#C9D1D9]"],
+html:not(.dark) [class*="text-neutral-500"] {
+  color: #475569 !important;
+}
+
+html:not(.dark) [class*="text-[#F0F6FC]"],
+html:not(.dark) [class*="text-neutral-950"],
+html:not(.dark) [class*="text-neutral-900"] {
+  color: #0F172A !important;
+}
+
+/* Make sure labels of active states (or highlights like #FREEONGKIR code) look amazing */
+.text-amber-400,
+.text-amber-500 {
+  color: #4F46E5 !important; /* Premium brand indigo highlight */
+}
+
+/* Highlight tags with transparent backings or text */
+.text-indigo-400 {
+  color: #4F46E5 !important;
+}
+
+.bg-indigo-500\/10 {
+  background-color: rgba(79, 70, 229, 0.08) !important;
+}
+
+/* Interactive Lookbook cells styling fixes */
+html:not(.dark) div[class*="hover:bg-[#1C212B]"] {
+  background-color: #F8FAFC !important;
+}
+html:not(.dark) div[class*="hover:bg-[#1C212B]"]:hover {
+  background-color: rgba(79, 70, 229, 0.04) !important;
+  border-color: #4F46E5 !important;
+}
+
+
+/* ==========================================
+   PREMIUM DARK THEME OVERRIDES
+   Activates smoothly when the 'dark' class is present on the html element
+   ========================================== */
+
+html.dark {
+  /* Override basic slate variables to dark palettes */
+  --color-neutral-50: #0D1117;
+  --color-neutral-100: #161B22;
+  --color-neutral-150: #30363D;
+  --color-neutral-200: #30363D;
+  --color-neutral-250: #30363D;
+  --color-neutral-300: #8B949E;
+  --color-neutral-400: #8B949E;
+  --color-neutral-500: #C9D1D9;
+  --color-neutral-600: #C9D1D9;
+  --color-neutral-700: #F0F6FC;
+  --color-neutral-800: #F0F6FC;
+  --color-neutral-900: #0D1117;
+  --color-neutral-950: #FFFFFF;
+}
+
+html.dark .bg-white {
+  background-color: #161B22 !important;
+  color: #F0F6FC !important;
+}
+
+html.dark .bg-neutral-50,
+html.dark .bg-slate-50,
+html.dark .bg-gray-50 {
+  background-color: #0D1117 !important;
+}
+
+html.dark .bg-neutral-100,
+html.dark .bg-slate-100,
+html.dark .bg-gray-100 {
+  background-color: #0E131A !important;
+}
+
+/* Modals overlays background */
+html.dark .bg-black\/60 {
+  background-color: rgba(0, 0, 0, 0.8) !important;
+}
+
+/* Scrollbars in Dark Mode */
+html.dark ::-webkit-scrollbar-track {
+  background: #161B22;
+}
+html.dark ::-webkit-scrollbar-thumb {
+  background: #30363D;
+}
+
+/* Specific text correction in dark mode */
+html.dark .text-neutral-900,
+html.dark .text-neutral-800,
+html.dark .text-gray-900,
+html.dark .text-slate-900,
+html.dark h1,
+html.dark h2,
+html.dark h3,
+html.dark h4 {
+  color: #F0F6FC !important;
+}
+
+html.dark .text-neutral-700,
+html.dark .text-neutral-600,
+html.dark .text-neutral-500 {
+  color: #8B949E !important;
+}
+
+html.dark .border-neutral-100,
+html.dark .border-neutral-150,
+html.dark .border-neutral-200,
+html.dark .border-gray-100,
+html.dark .border-slate-100 {
+  border-color: #30363D !important;
+}
+
+/* Forms in dark mode */
+html.dark input,
+html.dark select,
+html.dark textarea {
+  background-color: #0B0E14 !important;
+  border-color: #30363D !important;
+  color: #F0F6FC !important;
+}
+
+
+/* ==========================================
+   VIBRANT, CONTRASTING COMMAND BUTTONS
+   Instantly make all primary CTAs bright Indigo with white text (Fixing "comand button is too dark")
+   ========================================== */
+
+/* Main Shopping CTA buttons in Product Cards, Banner Buttons, Lookbooks, Checkout submit buttons, submittals */
+button.bg-indigo-600,
+button.bg-neutral-950,
+button.bg-neutral-900,
+.bg-indigo-600,
+[type="submit"] {
+  background-color: #4F46E5 !important; /* Vibrant high-contrast Premium Indigo */
+  color: #FFFFFF !important;
+  font-weight: 700 !important;
+  border: 1px solid #4F46E5 !important;
+  transition: all 0.2s ease-in-out !important;
+  box-shadow: 0 4px 6px -1px rgba(79, 70, 229, 0.15), 0 2px 4px -1px rgba(79, 70, 229, 0.1) !important;
+}
+
+button.bg-indigo-600:hover,
+button.bg-neutral-950:hover,
+button.bg-neutral-900:hover,
+.bg-indigo-600:hover,
+[type="submit"]:hover {
+  background-color: #3730A3 !important; /* Deep Royal Violet on Hover */
+  border-color: #3730A3 !important;
+  transform: translateY(-1px);
+}
+
+button.bg-indigo-600:active,
+button.bg-neutral-950:active,
+button.bg-neutral-900:active,
+[type="submit"]:active {
+  background-color: #312E81 !important;
+  transform: translateY(1px);
+}
+
+/* Secondary Actions / Neutral inactive buttons */
+button.bg-neutral-100,
+.bg-neutral-100 {
+  background-color: #F1F5F9 !important;
+  color: #475569 !important;
+  border-color: #E2E8F0 !important;
+}
+
+button.bg-neutral-100:hover,
+.bg-neutral-100:hover {
+  background-color: #E2E8F0 !important;
+  color: #0F172A !important;
+}
+
+/* Fix Hero home button to stand out in high contract */
+button.bg-white.hover:bg-amber-100 {
+  background-color: #F8FAFC !important;
+  color: #0F172A !important;
+  border: 1px solid #CBD5E1 !important;
+}
+button.bg-white.hover:bg-amber-100:hover {
+  background-color: #F1F5F9 !important;
+}

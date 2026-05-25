@@ -1,0 +1,6 @@
+{
+  "name": "SAECLOTH",
+  "description": "Premium brand pakaian lokal casual & streetwear dengan layout konversi tinggi, fit-size calculator, dan AI Fashion personal stylist.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
