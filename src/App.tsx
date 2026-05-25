@@ -10,8 +10,14 @@ import Lookbook from './components/Lookbook';
 import { PRODUCTS } from './data';
 import { Product, CartItem, Category } from './types';
 import { Sparkles, ArrowRight, ArrowRightLeft, ShieldCheck, Heart, Volume2, Star, Check, SlidersHorizontal, Trash2, Calendar, ShoppingBag } from 'lucide-react';
+import AdminPanel from './components/AdminPanel';
 
 export default function App() {
+  // Dynamic Products state loaded from localStorage, with fallback to hardcoded catalog
+  const [products, setProducts] = useState<Product[]>(() => {
+    const saved = localStorage.getItem('sae_custom_products');
+    return saved ? JSON.parse(saved) : PRODUCTS;
+  });
   // Tabs: 'home' | 'shop' | 'lookbook' | 'about'
   const [currentTab, setCurrentTab] = useState<string>('home');
   
@@ -115,21 +121,21 @@ export default function App() {
   };
 
   const handleSelectProductFromStylist = (productId: string) => {
-    const matched = PRODUCTS.find((p) => p.id === productId);
+    const matched = products.find((p) => p.id === productId);
     if (matched) {
       setActiveQuickViewProduct(matched);
     }
   };
 
   const handleOpenQuickViewFromId = (productId: string) => {
-    const matched = PRODUCTS.find((p) => p.id === productId);
+    const matched = products.find((p) => p.id === productId);
     if (matched) {
       setActiveQuickViewProduct(matched);
     }
   };
 
   // Filter & Sort Logic
-  const filteredProducts = PRODUCTS.filter((p) => {
+  const filteredProducts = products.filter((p) => {
     const matchesCat = selectedCategory === 'All' || p.category === selectedCategory;
     const matchesTag = selectedTag === 'All' || p.tags.includes(selectedTag);
     return matchesCat && matchesTag;
@@ -271,7 +277,7 @@ export default function App() {
 
             {/* Feature products layout */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
-              {PRODUCTS.slice(0, 4).map((product) => (
+              {products.slice(0, 4).map((product) => (
                 <ProductCard
                   key={product.id}
                   product={product}
@@ -512,6 +518,7 @@ export default function App() {
             onSelectProduct={handleSelectProductFromStylist}
             onOpenQuickView={handleOpenQuickViewFromId}
             setCurrentTab={setCurrentTab}
+            products={products}
           />
         </main>
       )}
@@ -569,6 +576,17 @@ export default function App() {
         </main>
       )}
 
+      {/* VIEW 5: ADMIN SYSTEM VIEW */}
+      {currentTab === 'admin' && (
+        <main className="flex-grow">
+          <AdminPanel
+            products={products}
+            setProducts={setProducts}
+            defaultProducts={PRODUCTS}
+          />
+        </main>
+      )}
+
       {/* FOOTER element */}
       <Footer />
 
@@ -591,6 +609,7 @@ export default function App() {
         onUpdateQuantity={handleUpdateQuantity}
         onRemoveItem={handleRemoveItem}
         onCheckout={handleTriggerCheckout}
+        products={products}
       />
 
       {/* Portal 3: One-Page Checkout system modal */}

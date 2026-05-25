@@ -1,18 +1,20 @@
 import React from 'react';
 import { LOOKBOOK_ITEMS, PRODUCTS } from '../data';
-import { LookbookItem } from '../types';
+import { LookbookItem, Product } from '../types';
 import { ArrowRight, Sparkles, ShoppingBag } from 'lucide-react';
 
 interface LookbookProps {
   onSelectProduct: (productId: string) => void;
   onOpenQuickView: (productId: string) => void;
   setCurrentTab: (tab: string) => void;
+  products?: Product[];
 }
 
 export default function Lookbook({
   onSelectProduct,
   onOpenQuickView,
   setCurrentTab,
+  products = PRODUCTS,
 }: LookbookProps) {
   
   return (
@@ -78,7 +80,7 @@ export default function Lookbook({
                   
                   <div className="space-y-3">
                     {look.activeProducts.map((pId) => {
-                      const matchedProd = PRODUCTS.find((p) => p.id === pId);
+                      const matchedProd = products.find((p) => p.id === pId);
                       if (!matchedProd) return null;
 
                       return (

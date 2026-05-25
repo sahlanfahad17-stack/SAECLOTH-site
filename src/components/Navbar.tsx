@@ -1,5 +1,5 @@
 import React from 'react';
-import { ShoppingBag, Sparkles, Compass, HelpCircle, Info, Menu, X, Sun, Moon } from 'lucide-react';
+import { ShoppingBag, Sparkles, Compass, HelpCircle, Info, Menu, X, Sun, Moon, Settings } from 'lucide-react';
 
 interface NavbarProps {
   currentTab: string;
@@ -27,6 +27,7 @@ export default function Navbar({
     { id: 'shop', label: 'Shop / Koleksi', icon: ShoppingBag },
     { id: 'lookbook', label: 'Lookbook', icon: Sparkles },
     { id: 'about', label: 'Brand Story', icon: Info },
+    { id: 'admin', label: 'Kelola Toko', icon: Settings },
   ];
 
   return (

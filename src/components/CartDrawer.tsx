@@ -11,6 +11,7 @@ interface CartDrawerProps {
   onUpdateQuantity: (idx: number, delta: number) => void;
   onRemoveItem: (idx: number) => void;
   onCheckout: (discountAmount: number, promoApplied: string) => void;
+  products?: Product[];
 }
 
 export default function CartDrawer({
@@ -20,6 +21,7 @@ export default function CartDrawer({
   onUpdateQuantity,
   onRemoveItem,
   onCheckout,
+  products = PRODUCTS,
 }: CartDrawerProps) {
   const [promoCode, setPromoCode] = useState('');
   const [discountPercent, setDiscountPercent] = useState(0);
@@ -67,7 +69,7 @@ export default function CartDrawer({
   const finalTotal = subtotal - discountAmount;
 
   // Simple upsell logic: find items in accessories category that are not currently in the cart
-  const upsellProducts = PRODUCTS.filter((p) => {
+  const upsellProducts = products.filter((p) => {
     const isInCart = cartItems.some((item) => item.product.id === p.id);
     return !isInCart && (p.category === 'Caps & Bags' || p.category === 'T-Shirts');
   }).slice(0, 2);

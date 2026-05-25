@@ -259,7 +259,7 @@ export default function CheckoutModal({
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                   {[
                     { id: 'qris', name: 'QRIS Gopay/OVO', desc: 'Instan & Tanpa Manual konfirmasi' },
-                    { id: 'bca_va', name: 'BCA Virtual Account', desc: 'Konfirmasi otomatis 24 jam' },
+                    { id: 'bca_va', name: localStorage.getItem('sae_bank_name') || 'BCA Virtual Account', desc: 'Konfirmasi otomatis 24 jam' },
                     { id: 'cod', name: 'COD (Bayar di Tempat)', desc: 'Tambahan biaya COD Rp 5.000' }
                   ].map((pay) => (
                     <label 
@@ -460,19 +460,26 @@ export default function CheckoutModal({
                 </div>
               ) : selectedPayment === 'bca_va' ? (
                 <div className="space-y-4 text-left w-full">
-                  <span className="text-[10px] font-mono uppercase bg-neutral-800 text-amber-500 px-2 py-1 rounded block w-max font-bold">Virtual Account BCA</span>
+                  <span className="text-[10px] font-mono uppercase bg-neutral-800 text-amber-500 px-2 py-1 rounded block w-max font-bold">
+                    {localStorage.getItem('sae_bank_name') || 'Virtual Account BCA'}
+                  </span>
                   <div>
-                    <span className="text-xs text-neutral-400 block">Nomor Rekening VA:</span>
-                    <span className="text-lg font-mono font-bold text-white tracking-widest block">88022 081234567890</span>
-                    <span className="text-[10px] text-neutral-500">Maksimal transfer: 24 jam sebelum kadaluarsa</span>
+                    <span className="text-xs text-neutral-400 block">Nomor Rekening VA / Transfer:</span>
+                    <span className="text-lg font-mono font-bold text-white tracking-widest block select-all">
+                      {localStorage.getItem('sae_bank_number') || '88022 081234567890'}
+                    </span>
+                    <span className="text-[10px] text-neutral-400 block mt-0.5">
+                      A/N: <strong className="text-white">{localStorage.getItem('sae_bank_holder') || 'SAE CLOTHING INDONESIA'}</strong>
+                    </span>
+                    <span className="text-[10px] text-neutral-500 block mt-1">Maksimal transfer: 24 jam sebelum kadaluarsa</span>
                   </div>
                   <div className="border-t border-neutral-800 pt-4 space-y-1.5 text-xs">
                     <p className="text-neutral-300 font-bold">Panduan Pembayaran:</p>
                     <ol className="list-decimal list-inside space-y-1 text-neutral-400 text-[11px]">
-                      <li>Masuk ke m-BCA &gt; Transfer &gt; BCA Virtual Account.</li>
-                      <li>Tempelkan nomor akun VA di atas.</li>
-                      <li>Pastikan nominal tagihan sesuai dengan di kiri.</li>
-                      <li>Ketik PIN transaksi selesai.</li>
+                      <li>Masuk ke m-Banking atau ATM Bank Anda.</li>
+                      <li>Pilih menu Transfer Virtual Account / Transfer Rekening.</li>
+                      <li>Masukkan nomor rekening di atas.</li>
+                      <li>Pastikan nominal tagihan sesuai, ketik PIN, lalu selesai.</li>
                     </ol>
                   </div>
                 </div>
